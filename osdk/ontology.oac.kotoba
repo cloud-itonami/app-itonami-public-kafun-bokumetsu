@@ -1,0 +1,108 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-public-kafun-bokumetsu
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.kafunbokumetsupolleneradication.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-public-kafun-bokumetsu")
+  (:iri-base "https://itonami.cloud/ns/kafun-bokumetsu-pollen-eradication#")
+
+  (class :kafun-bokumetsu-pollen-eradication/KafunResearchRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:kafun-bokumetsu-pollen-eradication/DomainGovernedArtifact])
+    (:primary-key :kafun-bokumetsu-pollen-eradication/entityId)
+    (:required [:kafun-bokumetsu-pollen-eradication/entityId :kafun-bokumetsu-pollen-eradication/title :kafun-bokumetsu-pollen-eradication/targetPollenType :kafun-bokumetsu-pollen-eradication/researchPhase :kafun-bokumetsu-pollen-eradication/fundingAmount :kafun-bokumetsu-pollen-eradication/startDate :kafun-bokumetsu-pollen-eradication/isActive])
+    (:invariant "A research record must transition through planning → active → completed; no phase may be skipped.")
+    (:meaning "governs"))
+
+  (class :kafun-bokumetsu-pollen-eradication/KafunCapability
+    (:extends [:kotoba/Resource])
+    (:implements [:kafun-bokumetsu-pollen-eradication/DomainGovernedArtifact])
+    (:primary-key :kafun-bokumetsu-pollen-eradication/entityId)
+    (:required [:kafun-bokumetsu-pollen-eradication/entityId :kafun-bokumetsu-pollen-eradication/capabilityName :kafun-bokumetsu-pollen-eradication/maturityLevel :kafun-bokumetsu-pollen-eradication/sourceResearchId :kafun-bokumetsu-pollen-eradication/deploymentStatus :kafun-bokumetsu-pollen-eradication/lastVerified])
+    (:invariant "A capability cannot enable actions unless its maturityLevel is >= 3 and deploymentStatus is operational.")
+    (:meaning "constrains"))
+
+  (class :kafun-bokumetsu-pollen-eradication/KafunAction
+    (:extends [:kotoba/Resource])
+    (:implements [:kafun-bokumetsu-pollen-eradication/DomainGovernedArtifact])
+    (:primary-key :kafun-bokumetsu-pollen-eradication/entityId)
+    (:required [:kafun-bokumetsu-pollen-eradication/entityId :kafun-bokumetsu-pollen-eradication/actionName :kafun-bokumetsu-pollen-eradication/actionType :kafun-bokumetsu-pollen-eradication/regionCode :kafun-bokumetsu-pollen-eradication/costEstimate :kafun-bokumetsu-pollen-eradication/executionDate :kafun-bokumetsu-pollen-eradication/isCompleted])
+    (:invariant "An action cannot be authorized unless at least one linked capability has maturityLevel >= 3.")
+    (:meaning "governs"))
+
+  (class :kafun-bokumetsu-pollen-eradication/KafunCoverageReport
+    (:extends [:kotoba/Resource])
+    (:implements [:kafun-bokumetsu-pollen-eradication/DomainGovernedArtifact])
+    (:primary-key :kafun-bokumetsu-pollen-eradication/entityId)
+    (:required [:kafun-bokumetsu-pollen-eradication/entityId :kafun-bokumetsu-pollen-eradication/reportDate :kafun-bokumetsu-pollen-eradication/coveragePercent :kafun-bokumetsu-pollen-eradication/regionsCovered :kafun-bokumetsu-pollen-eradication/regionsTotal :kafun-bokumetsu-pollen-eradication/isVerified])
+    (:invariant "A coverage report's coveragePercent must be between 0.0 and 100.0, and regionsCovered must not exceed regionsTotal.")
+    (:meaning "constrains"))
+
+  (class :kafun-bokumetsu-pollen-eradication/KafunActorDeclaration
+    (:extends [:kotoba/Resource])
+    (:implements [:kafun-bokumetsu-pollen-eradication/DomainGovernedArtifact])
+    (:primary-key :kafun-bokumetsu-pollen-eradication/entityId)
+    (:required [:kafun-bokumetsu-pollen-eradication/entityId :kafun-bokumetsu-pollen-eradication/actorName :kafun-bokumetsu-pollen-eradication/actorRole :kafun-bokumetsu-pollen-eradication/declarationDate :kafun-bokumetsu-pollen-eradication/didIdentifier :kafun-bokumetsu-pollen-eradication/isVerified])
+    (:invariant "An actor declaration must contain a valid didIdentifier and cannot be modified after isVerified is set to true.")
+    (:meaning "governs"))
+
+  (relation :kafun-bokumetsu-pollen-eradication/researchYieldsCapability
+    (:from :kafun-bokumetsu-pollen-eradication/KafunResearchRecord)
+    (:to :kafun-bokumetsu-pollen-eradication/KafunCapability)
+    (:foreign-key :kafun-bokumetsu-pollen-eradication/entityId))
+
+  (relation :kafun-bokumetsu-pollen-eradication/capabilityEnablesAction
+    (:from :kafun-bokumetsu-pollen-eradication/KafunCapability)
+    (:to :kafun-bokumetsu-pollen-eradication/KafunAction)
+    (:foreign-key :kafun-bokumetsu-pollen-eradication/entityId))
+
+  (relation :kafun-bokumetsu-pollen-eradication/actionContributesToCoverage
+    (:from :kafun-bokumetsu-pollen-eradication/KafunAction)
+    (:to :kafun-bokumetsu-pollen-eradication/KafunCoverageReport)
+    (:foreign-key :kafun-bokumetsu-pollen-eradication/entityId))
+
+  (relation :kafun-bokumetsu-pollen-eradication/actorDeclaredForResearch
+    (:from :kafun-bokumetsu-pollen-eradication/KafunActorDeclaration)
+    (:to :kafun-bokumetsu-pollen-eradication/KafunResearchRecord)
+    (:foreign-key :kafun-bokumetsu-pollen-eradication/entityId))
+
+  (relation :kafun-bokumetsu-pollen-eradication/actorOverseesAction
+    (:from :kafun-bokumetsu-pollen-eradication/KafunActorDeclaration)
+    (:to :kafun-bokumetsu-pollen-eradication/KafunAction)
+    (:foreign-key :kafun-bokumetsu-pollen-eradication/entityId))
+
+  (action :kafun-bokumetsu-pollen-eradication/register-kafun-research
+    (:target :kafun-bokumetsu-pollen-eradication/KafunResearchRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new pollen eradication research record into the fund."))
+
+  (action :kafun-bokumetsu-pollen-eradication/promote-kafun-capability
+    (:target :kafun-bokumetsu-pollen-eradication/KafunCapability)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Promote a capability to a higher maturity level based on research outcomes."))
+
+  (action :kafun-bokumetsu-pollen-eradication/authorize-kafun-action
+    (:target :kafun-bokumetsu-pollen-eradication/KafunAction)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Authorize and schedule a pollen eradication action based on verified capabilities."))
+
+  (action :kafun-bokumetsu-pollen-eradication/generate-kafun-coverage
+    (:target :kafun-bokumetsu-pollen-eradication/KafunCoverageReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Generate a new coverage report aggregating completed eradication actions."))
+
+  (action :kafun-bokumetsu-pollen-eradication/declare-kafun-actor
+    (:target :kafun-bokumetsu-pollen-eradication/KafunActorDeclaration)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new actor declaration for participation in the pollen eradication fund."))
+
+)
