@@ -23,23 +23,29 @@ export namespace declareKafunActor {
       nullable: false;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    declarationDate: {
-      displayName: 'DeclarationDate';
+    declarationUri: {
+      displayName: 'DeclarationUri';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
     };
-    didIdentifier: {
-      displayName: 'DidIdentifier';
+    declaredAt: {
+      displayName: 'DeclaredAt';
       multiplicity: false;
       nullable: true;
-      type: 'string';
+      type: 'timestamp';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -65,11 +71,17 @@ export namespace declareKafunActor {
       nullable: false;
       type: 'string';
     };
-    isVerified: {
-      displayName: 'IsVerified';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,18 +98,20 @@ export namespace declareKafunActor {
   };
 
   /**
-   * Create a new actor declaration for participation in the pollen eradication fund.
+   * Registers a new actor declaration with kotodama.jsonld provenance for fund operations.
    */
   export interface Params {
     readonly actorName: ActionParam.PrimitiveType<'string'>;
 
     readonly actorRole: ActionParam.PrimitiveType<'string'>;
 
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly declarationDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly declarationUri: ActionParam.PrimitiveType<'string'>;
 
-    readonly didIdentifier?: ActionParam.PrimitiveType<'string'> | null;
+    readonly declaredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -107,7 +121,9 @@ export namespace declareKafunActor {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace declareKafunActor {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create a new actor declaration for participation in the pollen eradication fund.
+     * Registers a new actor declaration with kotodama.jsonld provenance for fund operations.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: declareKafunActor.Params,
@@ -132,7 +148,7 @@ export namespace declareKafunActor {
 }
 
 /**
- * Create a new actor declaration for participation in the pollen eradication fund.
+ * Registers a new actor declaration with kotodama.jsonld provenance for fund operations.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
@@ -140,21 +156,23 @@ export namespace declareKafunActor {
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} actorName
  * @param {ActionParam.PrimitiveType<"string">} actorRole
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} declarationDate
- * @param {ActionParam.PrimitiveType<"string">} [didIdentifier]
+ * @param {ActionParam.PrimitiveType<"string">} declarationUri
+ * @param {ActionParam.PrimitiveType<"timestamp">} [declaredAt]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface declareKafunActor extends ActionDefinition<declareKafunActor.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'declareKafunActor';
-    description: 'Create a new actor declaration for participation in the pollen eradication fund.';
+    description: 'Registers a new actor declaration with kotodama.jsonld provenance for fund operations.';
     displayName: 'Declare Kafun Actor';
     modifiedEntities: {
       KafunActorDeclaration: {

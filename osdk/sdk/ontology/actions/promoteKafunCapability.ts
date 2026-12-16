@@ -11,8 +11,20 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace promoteKafunCapability {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     capabilityName: {
       displayName: 'CapabilityName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    capabilityTier: {
+      displayName: 'CapabilityTier';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -22,12 +34,6 @@ export namespace promoteKafunCapability {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    deploymentStatus: {
-      displayName: 'DeploymentStatus';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,22 +59,28 @@ export namespace promoteKafunCapability {
       nullable: false;
       type: 'string';
     };
-    lastVerified: {
-      displayName: 'LastVerified';
+    lastAssessedAt: {
+      displayName: 'LastAssessedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    maturityLevel: {
-      displayName: 'MaturityLevel';
+    maturityScore: {
+      displayName: 'MaturityScore';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'double';
     };
-    sourceResearchId: {
-      displayName: 'SourceResearchId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,14 +98,16 @@ export namespace promoteKafunCapability {
   };
 
   /**
-   * Promote a capability to a higher maturity level based on research outcomes.
+   * Promotes a validated research record into a reusable operational capability artifact.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly capabilityName: ActionParam.PrimitiveType<'string'>;
 
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly capabilityTier: ActionParam.PrimitiveType<'string'>;
 
-    readonly deploymentStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -103,11 +117,13 @@ export namespace promoteKafunCapability {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastVerified?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastAssessedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly maturityLevel: ActionParam.PrimitiveType<'integer'>;
+    readonly maturityScore: ActionParam.PrimitiveType<'double'>;
 
-    readonly sourceResearchId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace promoteKafunCapability {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Promote a capability to a higher maturity level based on research outcomes.
+     * Promotes a validated research record into a reusable operational capability artifact.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: promoteKafunCapability.Params,
@@ -132,30 +148,32 @@ export namespace promoteKafunCapability {
 }
 
 /**
- * Promote a capability to a higher maturity level based on research outcomes.
+ * Promotes a validated research record into a reusable operational capability artifact.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} capabilityName
+ * @param {ActionParam.PrimitiveType<"string">} capabilityTier
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [deploymentStatus]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastVerified]
- * @param {ActionParam.PrimitiveType<"integer">} maturityLevel
- * @param {ActionParam.PrimitiveType<"string">} sourceResearchId
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastAssessedAt]
+ * @param {ActionParam.PrimitiveType<"double">} maturityScore
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface promoteKafunCapability extends ActionDefinition<promoteKafunCapability.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'promoteKafunCapability';
-    description: 'Promote a capability to a higher maturity level based on research outcomes.';
-    displayName: 'Promote Kafun Capability';
+    description: 'Promotes a validated research record into a reusable operational capability artifact.';
+    displayName: 'Promote Research to Capability';
     modifiedEntities: {
       KafunCapability: {
         created: true;

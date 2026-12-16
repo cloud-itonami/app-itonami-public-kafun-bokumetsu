@@ -1,184 +1,8 @@
 {
   "actionTypes": {
-    "authorize-kafun-action": {
-      "apiName": "authorize-kafun-action",
-      "description": "Authorize and schedule a pollen eradication action based on verified capabilities.",
-      "displayName": "Authorize Kafun Action",
-      "operations": [
-        {
-          "objectTypeApiName": "KafunAction",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "actionName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ActionName",
-          "required": true,
-          "typeClasses": []
-        },
-        "actionType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ActionType",
-          "required": true,
-          "typeClasses": []
-        },
-        "costEstimate": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "CostEstimate",
-          "required": false,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ExecutionDate",
-          "required": false,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isCompleted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsCompleted",
-          "required": false,
-          "typeClasses": []
-        },
-        "regionCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RegionCode",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.authorize-kafun-action",
-      "status": "ACTIVE"
-    },
     "declare-kafun-actor": {
       "apiName": "declare-kafun-actor",
-      "description": "Create a new actor declaration for participation in the pollen eradication fund.",
+      "description": "Registers a new actor declaration with kotodama.jsonld provenance for fund operations.",
       "displayName": "Declare Kafun Actor",
       "operations": [
         {
@@ -205,6 +29,15 @@
           "required": true,
           "typeClasses": []
         },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -214,21 +47,21 @@
           "required": true,
           "typeClasses": []
         },
-        "declarationDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "DeclarationDate",
-          "required": true,
-          "typeClasses": []
-        },
-        "didIdentifier": {
+        "declarationUri": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DidIdentifier",
+          "displayName": "DeclarationUri",
+          "required": true,
+          "typeClasses": []
+        },
+        "declaredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DeclaredAt",
           "required": false,
           "typeClasses": []
         },
@@ -312,12 +145,21 @@
             }
           }
         },
-        "isVerified": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsVerified",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -343,24 +185,42 @@
       "rid": "ri.action.declare-kafun-actor",
       "status": "ACTIVE"
     },
-    "generate-kafun-coverage": {
-      "apiName": "generate-kafun-coverage",
-      "description": "Generate a new coverage report aggregating completed eradication actions.",
-      "displayName": "Generate Kafun Coverage Report",
+    "deploy-kafun-field-action": {
+      "apiName": "deploy-kafun-field-action",
+      "description": "Deploys a new field action linked to an available capability for pollen eradication.",
+      "displayName": "Deploy Field Action",
       "operations": [
         {
-          "objectTypeApiName": "KafunCoverageReport",
+          "objectTypeApiName": "KafunFieldAction",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "coveragePercent": {
+        "actionDescription": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CoveragePercent",
+          "displayName": "ActionDescription",
           "required": true,
+          "typeClasses": []
+        },
+        "actionStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ActionStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -369,6 +229,24 @@
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "deployedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DeployedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "deploymentRegion": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DeploymentRegion",
           "required": true,
           "typeClasses": []
         },
@@ -452,39 +330,233 @@
             }
           }
         },
-        "isVerified": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsVerified",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "regionsCovered": {
+        "outcomeScore": {
           "dataType": {
-            "type": "integer"
+            "type": "double"
           },
           "description": "",
-          "displayName": "RegionsCovered",
-          "required": true,
-          "typeClasses": []
-        },
-        "regionsTotal": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "RegionsTotal",
+          "displayName": "OutcomeScore",
           "required": false,
           "typeClasses": []
         },
-        "reportDate": {
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ReportDate",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.deploy-kafun-field-action",
+      "status": "ACTIVE"
+    },
+    "generate-kafun-coverage": {
+      "apiName": "generate-kafun-coverage",
+      "description": "Generates a coverage report aggregating research, capability, and action records for the current period.",
+      "displayName": "Generate Coverage Report",
+      "operations": [
+        {
+          "objectTypeApiName": "KafunCoverageReport",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "coverageRatio": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "CoverageRatio",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "generatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "GeneratedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "reportPeriod": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReportPeriod",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "totalActionCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TotalActionCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "totalCapabilityCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TotalCapabilityCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "totalResearchCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TotalResearchCount",
           "required": true,
           "typeClasses": []
         },
@@ -512,8 +584,8 @@
     },
     "promote-kafun-capability": {
       "apiName": "promote-kafun-capability",
-      "description": "Promote a capability to a higher maturity level based on research outcomes.",
-      "displayName": "Promote Kafun Capability",
+      "description": "Promotes a validated research record into a reusable operational capability artifact.",
+      "displayName": "Promote Research to Capability",
       "operations": [
         {
           "objectTypeApiName": "KafunCapability",
@@ -521,12 +593,30 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "capabilityName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "CapabilityName",
+          "required": true,
+          "typeClasses": []
+        },
+        "capabilityTier": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CapabilityTier",
           "required": true,
           "typeClasses": []
         },
@@ -537,15 +627,6 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "deploymentStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DeploymentStatus",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -628,31 +709,40 @@
             }
           }
         },
-        "lastVerified": {
+        "lastAssessedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastVerified",
+          "displayName": "LastAssessedAt",
           "required": false,
           "typeClasses": []
         },
-        "maturityLevel": {
+        "maturityScore": {
           "dataType": {
-            "type": "integer"
+            "type": "double"
           },
           "description": "",
-          "displayName": "MaturityLevel",
+          "displayName": "MaturityScore",
           "required": true,
           "typeClasses": []
         },
-        "sourceResearchId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceResearchId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -679,8 +769,8 @@
     },
     "register-kafun-research": {
       "apiName": "register-kafun-research",
-      "description": "Register a new pollen eradication research record into the fund.",
-      "displayName": "Register Kafun Research",
+      "description": "Creates a new pollen eradication research record with DID-derived provenance and validation digest.",
+      "displayName": "Register Pollen Eradication Research",
       "operations": [
         {
           "objectTypeApiName": "KafunResearchRecord",
@@ -688,6 +778,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -742,15 +841,6 @@
             }
           }
         },
-        "fundingAmount": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "FundingAmount",
-          "required": false,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -786,49 +876,58 @@
             }
           }
         },
-        "isActive": {
+        "methodology": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsActive",
+          "displayName": "Methodology",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "researchPhase": {
+        "pollenSpecies": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ResearchPhase",
+          "displayName": "PollenSpecies",
           "required": true,
           "typeClasses": []
         },
-        "startDate": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "StartDate",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
-        "targetPollenType": {
+        "researchTitle": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TargetPollenType",
+          "displayName": "ResearchTitle",
           "required": true,
           "typeClasses": []
         },
-        "title": {
+        "reviewStatus": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Title",
-          "required": true,
+          "displayName": "ReviewStatus",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -856,332 +955,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-public-kafun-bokumetsu under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
-    "KafunAction": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
-      "linkTypes": [
-        {
-          "apiName": "supportingCapability",
-          "cardinality": "ONE",
-          "displayName": "supportingCapability",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.KafunCapability.capability-enables-action.KafunAction",
-          "objectTypeApiName": "KafunCapability",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "contributingActions",
-          "cardinality": "MANY",
-          "displayName": "contributingActions",
-          "linkTypeRid": "ri.KafunAction.action-contributes-to-coverage.KafunCoverageReport",
-          "objectTypeApiName": "KafunCoverageReport",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "overseeingActor",
-          "cardinality": "ONE",
-          "displayName": "overseeingActor",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.KafunActorDeclaration.actor-oversees-action.KafunAction",
-          "objectTypeApiName": "KafunActorDeclaration",
-          "status": "ACTIVE"
-        }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "KafunAction",
-        "datasources": [],
-        "description": "An operational action taken to eradicate pollen based on derived capabilities.",
-        "displayName": "Kafun Action",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
-        },
-        "pluralDisplayName": "",
-        "primaryKey": "entityId",
-        "properties": {
-          "actionName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ActionName",
-            "rid": "ri.KafunAction.actionName",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "actionType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ActionType",
-            "rid": "ri.KafunAction.actionType",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "costEstimate": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "CostEstimate",
-            "rid": "ri.KafunAction.costEstimate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.KafunAction.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.KafunAction.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.KafunAction.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionDate": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ExecutionDate",
-            "rid": "ri.KafunAction.executionDate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionMode",
-            "rid": "ri.KafunAction.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.KafunAction.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isCompleted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsCompleted",
-            "rid": "ri.KafunAction.isCompleted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "regionCode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "RegionCode",
-            "rid": "ri.KafunAction.regionCode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.KafunAction.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.KafunAction.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.KafunAction",
-        "status": "ACTIVE",
-        "titleProperty": "entityId"
-      },
-      "sharedPropertyTypeMapping": {}
-    },
     "KafunActorDeclaration": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1190,19 +1066,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "declaredResearchRecords",
+          "apiName": "declaredResearch",
           "cardinality": "MANY",
-          "displayName": "declaredResearchRecords",
-          "linkTypeRid": "ri.KafunActorDeclaration.actor-declared-for-research.KafunResearchRecord",
+          "displayName": "declaredResearch",
+          "linkTypeRid": "ri.KafunActorDeclaration.actor-declares-research.KafunResearchRecord",
           "objectTypeApiName": "KafunResearchRecord",
           "status": "ACTIVE"
         },
         {
-          "apiName": "overseenActions",
+          "apiName": "overseenCapabilities",
           "cardinality": "MANY",
-          "displayName": "overseenActions",
-          "linkTypeRid": "ri.KafunActorDeclaration.actor-oversees-action.KafunAction",
-          "objectTypeApiName": "KafunAction",
+          "displayName": "overseenCapabilities",
+          "linkTypeRid": "ri.KafunActorDeclaration.actor-oversees-capability.KafunCapability",
+          "objectTypeApiName": "KafunCapability",
           "status": "ACTIVE"
         }
       ],
@@ -1210,7 +1086,7 @@
         "aliases": [],
         "apiName": "KafunActorDeclaration",
         "datasources": [],
-        "description": "An actor declaration (kotodama.jsonld) identifying a participant in the pollen eradication fund.",
+        "description": "An actor declaration artifact (kotodama.jsonld) identifying the responsible party for a set of pollen eradication operations.",
         "displayName": "Kafun Actor Declaration",
         "icon": {
           "color": "#2D72D2",
@@ -1244,6 +1120,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KafunActorDeclaration.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1256,24 +1144,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "declarationDate": {
+          "declarationUri": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "DeclarationDate",
-            "rid": "ri.KafunActorDeclaration.declarationDate",
+            "displayName": "DeclarationUri",
+            "rid": "ri.KafunActorDeclaration.declarationUri",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "didIdentifier": {
+          "declaredAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "DidIdentifier",
-            "rid": "ri.KafunActorDeclaration.didIdentifier",
+            "displayName": "DeclaredAt",
+            "rid": "ri.KafunActorDeclaration.declaredAt",
             "status": {
               "type": "active"
             },
@@ -1328,12 +1216,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isVerified": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsVerified",
-            "rid": "ri.KafunActorDeclaration.isVerified",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KafunActorDeclaration.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KafunActorDeclaration.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1374,7 +1274,7 @@
     "KafunCapability": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1395,8 +1295,17 @@
           "apiName": "enabledActions",
           "cardinality": "MANY",
           "displayName": "enabledActions",
-          "linkTypeRid": "ri.KafunCapability.capability-enables-action.KafunAction",
-          "objectTypeApiName": "KafunAction",
+          "linkTypeRid": "ri.KafunCapability.capability-enables-action.KafunFieldAction",
+          "objectTypeApiName": "KafunFieldAction",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "overseeingActor",
+          "cardinality": "ONE",
+          "displayName": "overseeingActor",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.KafunActorDeclaration.actor-oversees-capability.KafunCapability",
+          "objectTypeApiName": "KafunActorDeclaration",
           "status": "ACTIVE"
         }
       ],
@@ -1404,8 +1313,8 @@
         "aliases": [],
         "apiName": "KafunCapability",
         "datasources": [],
-        "description": "A capability derived from research that enables pollen eradication actions.",
-        "displayName": "Kafun Capability",
+        "description": "A capability artifact derived from research, representing a reusable operational ability for pollen eradication.",
+        "displayName": "Pollen Eradication Capability",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1414,6 +1323,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KafunCapability.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "capabilityName": {
             "dataType": {
               "type": "string"
@@ -1426,24 +1347,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "createdAt": {
+          "capabilityTier": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.KafunCapability.createdAt",
+            "displayName": "CapabilityTier",
+            "rid": "ri.KafunCapability.capabilityTier",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "deploymentStatus": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "DeploymentStatus",
-            "rid": "ri.KafunCapability.deploymentStatus",
+            "displayName": "CreatedAt",
+            "rid": "ri.KafunCapability.createdAt",
             "status": {
               "type": "active"
             },
@@ -1498,36 +1419,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastVerified": {
+          "lastAssessedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastVerified",
-            "rid": "ri.KafunCapability.lastVerified",
+            "displayName": "LastAssessedAt",
+            "rid": "ri.KafunCapability.lastAssessedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "maturityLevel": {
+          "maturityScore": {
             "dataType": {
-              "type": "integer"
+              "type": "double"
             },
-            "displayName": "MaturityLevel",
-            "rid": "ri.KafunCapability.maturityLevel",
+            "displayName": "MaturityScore",
+            "rid": "ri.KafunCapability.maturityScore",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceResearchId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceResearchId",
-            "rid": "ri.KafunCapability.sourceResearchId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KafunCapability.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KafunCapability.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1568,7 +1501,7 @@
     "KafunCoverageReport": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1577,12 +1510,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "coverageReport",
+          "apiName": "coveredActions",
           "cardinality": "ONE",
-          "displayName": "coverageReport",
+          "displayName": "coveredActions",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.KafunAction.action-contributes-to-coverage.KafunCoverageReport",
-          "objectTypeApiName": "KafunAction",
+          "linkTypeRid": "ri.KafunFieldAction.action-covered-by-report.KafunCoverageReport",
+          "objectTypeApiName": "KafunFieldAction",
           "status": "ACTIVE"
         }
       ],
@@ -1590,8 +1523,8 @@
         "aliases": [],
         "apiName": "KafunCoverageReport",
         "datasources": [],
-        "description": "A coverage report measuring the extent of pollen eradication across regions.",
-        "displayName": "Kafun Coverage Report",
+        "description": "A coverage report aggregating research, capability, and action records to assess fund-level eradication progress.",
+        "displayName": "Pollen Eradication Coverage Report",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1600,12 +1533,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "coveragePercent": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KafunCoverageReport.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "coverageRatio": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "CoveragePercent",
-            "rid": "ri.KafunCoverageReport.coveragePercent",
+            "displayName": "CoverageRatio",
+            "rid": "ri.KafunCoverageReport.coverageRatio",
             "status": {
               "type": "active"
             },
@@ -1660,6 +1605,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "generatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "GeneratedAt",
+            "rid": "ri.KafunCoverageReport.generatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1672,48 +1629,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isVerified": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsVerified",
-            "rid": "ri.KafunCoverageReport.isVerified",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KafunCoverageReport.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "regionsCovered": {
+          "reportPeriod": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReportPeriod",
+            "rid": "ri.KafunCoverageReport.reportPeriod",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KafunCoverageReport.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalActionCount": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "RegionsCovered",
-            "rid": "ri.KafunCoverageReport.regionsCovered",
+            "displayName": "TotalActionCount",
+            "rid": "ri.KafunCoverageReport.totalActionCount",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "regionsTotal": {
+          "totalCapabilityCount": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "RegionsTotal",
-            "rid": "ri.KafunCoverageReport.regionsTotal",
+            "displayName": "TotalCapabilityCount",
+            "rid": "ri.KafunCoverageReport.totalCapabilityCount",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reportDate": {
+          "totalResearchCount": {
             "dataType": {
-              "type": "timestamp"
+              "type": "integer"
             },
-            "displayName": "ReportDate",
-            "rid": "ri.KafunCoverageReport.reportDate",
+            "displayName": "TotalResearchCount",
+            "rid": "ri.KafunCoverageReport.totalResearchCount",
             "status": {
               "type": "active"
             },
@@ -1751,10 +1732,240 @@
       },
       "sharedPropertyTypeMapping": {}
     },
+    "KafunFieldAction": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "enablingCapability",
+          "cardinality": "ONE",
+          "displayName": "enablingCapability",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.KafunCapability.capability-enables-action.KafunFieldAction",
+          "objectTypeApiName": "KafunCapability",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "coveringReports",
+          "cardinality": "MANY",
+          "displayName": "coveringReports",
+          "linkTypeRid": "ri.KafunFieldAction.action-covered-by-report.KafunCoverageReport",
+          "objectTypeApiName": "KafunCoverageReport",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "KafunFieldAction",
+        "datasources": [],
+        "description": "An actionable record representing a deployed field intervention for pollen eradication, linked to capabilities and research.",
+        "displayName": "Pollen Eradication Field Action",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "entityId",
+        "properties": {
+          "actionDescription": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ActionDescription",
+            "rid": "ri.KafunFieldAction.actionDescription",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "actionStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ActionStatus",
+            "rid": "ri.KafunFieldAction.actionStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KafunFieldAction.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.KafunFieldAction.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "deployedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DeployedAt",
+            "rid": "ri.KafunFieldAction.deployedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "deploymentRegion": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DeploymentRegion",
+            "rid": "ri.KafunFieldAction.deploymentRegion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.KafunFieldAction.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.KafunFieldAction.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.KafunFieldAction.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.KafunFieldAction.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KafunFieldAction.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "outcomeScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "OutcomeScore",
+            "rid": "ri.KafunFieldAction.outcomeScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KafunFieldAction.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.KafunFieldAction.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.KafunFieldAction.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.KafunFieldAction",
+        "status": "ACTIVE",
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
     "KafunResearchRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1775,8 +1986,26 @@
           "cardinality": "ONE",
           "displayName": "declaringActor",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.KafunActorDeclaration.actor-declared-for-research.KafunResearchRecord",
+          "linkTypeRid": "ri.KafunActorDeclaration.actor-declares-research.KafunResearchRecord",
           "objectTypeApiName": "KafunActorDeclaration",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kafun-bokumetsu-pollen-eradication-to-repository-anchor.KafunResearchRecord",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kafun-bokumetsu-pollen-eradication-to-canonical-parent.KafunResearchRecord",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1784,8 +2013,8 @@
         "aliases": [],
         "apiName": "KafunResearchRecord",
         "datasources": [],
-        "description": "A research entry documenting pollen eradication study or experiment within the fund.",
-        "displayName": "Kafun Research Record",
+        "description": "A research artifact documenting experimental or observational work on sugi/hinoki pollen eradication methods, including DID-derived provenance.",
+        "displayName": "Pollen Eradication Research Record",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1794,6 +2023,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KafunResearchRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1842,18 +2083,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fundingAmount": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "FundingAmount",
-            "rid": "ri.KafunResearchRecord.fundingAmount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1866,60 +2095,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsActive",
-            "rid": "ri.KafunResearchRecord.isActive",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "researchPhase": {
+          "methodology": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ResearchPhase",
-            "rid": "ri.KafunResearchRecord.researchPhase",
+            "displayName": "Methodology",
+            "rid": "ri.KafunResearchRecord.methodology",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "startDate": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "StartDate",
-            "rid": "ri.KafunResearchRecord.startDate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "targetPollenType": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetPollenType",
-            "rid": "ri.KafunResearchRecord.targetPollenType",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KafunResearchRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "title": {
+          "pollenSpecies": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Title",
-            "rid": "ri.KafunResearchRecord.title",
+            "displayName": "PollenSpecies",
+            "rid": "ri.KafunResearchRecord.pollenSpecies",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KafunResearchRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "researchTitle": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ResearchTitle",
+            "rid": "ri.KafunResearchRecord.researchTitle",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReviewStatus",
+            "rid": "ri.KafunResearchRecord.reviewStatus",
             "status": {
               "type": "active"
             },
@@ -1956,54 +2197,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kafunBokumetsuPollenEradicationGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "kafunBokumetsuPollenEradicationGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kafun-bokumetsu-pollen-eradication-to-repository-anchor.KafunResearchRecord",
+          "objectTypeApiName": "KafunResearchRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kafunBokumetsuPollenEradicationDomainItems",
+          "cardinality": "MANY",
+          "displayName": "kafunBokumetsuPollenEradicationDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kafun-bokumetsu-pollen-eradication-to-canonical-parent.KafunResearchRecord",
+          "objectTypeApiName": "KafunResearchRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiPublicKafunBokumetsu",
-    "description": "Ontology for tracking research, capability, and action records in the Sugi/Hinoki pollen eradication fund (kafun-bokumetsu) domain.",
-    "displayName": "Kafun Bokumetsu Pollen Eradication Fund",
+    "description": "Governed ontology for tracking sugi and hinoki pollen eradication research, capability development, and field actions within the Itonami public fund platform.",
+    "displayName": "Kafun Bokumetsu Pollen Eradication Fund Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-public-kafun-bokumetsu-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

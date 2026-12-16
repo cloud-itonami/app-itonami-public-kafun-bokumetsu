@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace generateKafunCoverage {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    coveragePercent: {
-      displayName: 'CoveragePercent';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    coverageRatio: {
+      displayName: 'CoverageRatio';
+      multiplicity: false;
+      nullable: true;
       type: 'double';
     };
     createdAt: {
@@ -41,35 +47,53 @@ export namespace generateKafunCoverage {
       nullable: false;
       type: 'string';
     };
+    generatedAt: {
+      displayName: 'GeneratedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isVerified: {
-      displayName: 'IsVerified';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    regionsCovered: {
-      displayName: 'RegionsCovered';
+    reportPeriod: {
+      displayName: 'ReportPeriod';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    totalActionCount: {
+      displayName: 'TotalActionCount';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
+    totalCapabilityCount: {
+      displayName: 'TotalCapabilityCount';
       multiplicity: false;
       nullable: false;
       type: 'integer';
     };
-    regionsTotal: {
-      displayName: 'RegionsTotal';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
-    reportDate: {
-      displayName: 'ReportDate';
+    totalResearchCount: {
+      displayName: 'TotalResearchCount';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,10 +110,12 @@ export namespace generateKafunCoverage {
   };
 
   /**
-   * Generate a new coverage report aggregating completed eradication actions.
+   * Generates a coverage report aggregating research, capability, and action records for the current period.
    */
   export interface Params {
-    readonly coveragePercent: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly coverageRatio?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,15 +125,21 @@ export namespace generateKafunCoverage {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly generatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly regionsCovered: ActionParam.PrimitiveType<'integer'>;
+    readonly reportPeriod: ActionParam.PrimitiveType<'string'>;
 
-    readonly regionsTotal?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly reportDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly totalActionCount?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly totalCapabilityCount: ActionParam.PrimitiveType<'integer'>;
+
+    readonly totalResearchCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace generateKafunCoverage {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Generate a new coverage report aggregating completed eradication actions.
+     * Generates a coverage report aggregating research, capability, and action records for the current period.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: generateKafunCoverage.Params,
@@ -132,30 +164,34 @@ export namespace generateKafunCoverage {
 }
 
 /**
- * Generate a new coverage report aggregating completed eradication actions.
+ * Generates a coverage report aggregating research, capability, and action records for the current period.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} coveragePercent
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} [coverageRatio]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"timestamp">} [generatedAt]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
- * @param {ActionParam.PrimitiveType<"integer">} regionsCovered
- * @param {ActionParam.PrimitiveType<"integer">} [regionsTotal]
- * @param {ActionParam.PrimitiveType<"timestamp">} reportDate
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} reportPeriod
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} [totalActionCount]
+ * @param {ActionParam.PrimitiveType<"integer">} totalCapabilityCount
+ * @param {ActionParam.PrimitiveType<"integer">} totalResearchCount
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface generateKafunCoverage extends ActionDefinition<generateKafunCoverage.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'generateKafunCoverage';
-    description: 'Generate a new coverage report aggregating completed eradication actions.';
-    displayName: 'Generate Kafun Coverage Report';
+    description: 'Generates a coverage report aggregating research, capability, and action records for the current period.';
+    displayName: 'Generate Coverage Report';
     modifiedEntities: {
       KafunCoverageReport: {
         created: true;

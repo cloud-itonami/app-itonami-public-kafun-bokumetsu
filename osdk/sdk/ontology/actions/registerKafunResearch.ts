@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerKafunResearch {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,46 +41,46 @@ export namespace registerKafunResearch {
       nullable: false;
       type: 'string';
     };
-    fundingAmount: {
-      displayName: 'FundingAmount';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    researchPhase: {
-      displayName: 'ResearchPhase';
+    methodology: {
+      displayName: 'Methodology';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    startDate: {
-      displayName: 'StartDate';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    targetPollenType: {
-      displayName: 'TargetPollenType';
+    pollenSpecies: {
+      displayName: 'PollenSpecies';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    title: {
-      displayName: 'Title';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    researchTitle: {
+      displayName: 'ResearchTitle';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    reviewStatus: {
+      displayName: 'ReviewStatus';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,9 +98,11 @@ export namespace registerKafunResearch {
   };
 
   /**
-   * Register a new pollen eradication research record into the fund.
+   * Creates a new pollen eradication research record with DID-derived provenance and validation digest.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -103,19 +111,19 @@ export namespace registerKafunResearch {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly fundingAmount?: ActionParam.PrimitiveType<'double'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly methodology: ActionParam.PrimitiveType<'string'>;
 
-    readonly researchPhase: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly startDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly pollenSpecies: ActionParam.PrimitiveType<'string'>;
 
-    readonly targetPollenType: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly title: ActionParam.PrimitiveType<'string'>;
+    readonly researchTitle: ActionParam.PrimitiveType<'string'>;
+
+    readonly reviewStatus?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +133,7 @@ export namespace registerKafunResearch {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a new pollen eradication research record into the fund.
+     * Creates a new pollen eradication research record with DID-derived provenance and validation digest.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerKafunResearch.Params,
@@ -140,31 +148,32 @@ export namespace registerKafunResearch {
 }
 
 /**
- * Register a new pollen eradication research record into the fund.
+ * Creates a new pollen eradication research record with DID-derived provenance and validation digest.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"double">} [fundingAmount]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"string">} researchPhase
- * @param {ActionParam.PrimitiveType<"timestamp">} [startDate]
- * @param {ActionParam.PrimitiveType<"string">} targetPollenType
- * @param {ActionParam.PrimitiveType<"string">} title
+ * @param {ActionParam.PrimitiveType<"string">} methodology
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} pollenSpecies
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} researchTitle
+ * @param {ActionParam.PrimitiveType<"string">} [reviewStatus]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerKafunResearch extends ActionDefinition<registerKafunResearch.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerKafunResearch';
-    description: 'Register a new pollen eradication research record into the fund.';
-    displayName: 'Register Kafun Research';
+    description: 'Creates a new pollen eradication research record with DID-derived provenance and validation digest.';
+    displayName: 'Register Pollen Eradication Research';
     modifiedEntities: {
       KafunResearchRecord: {
         created: true;

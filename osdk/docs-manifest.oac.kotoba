@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-public-kafun-bokumetsu
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.kafunbokumetsupolleneradication.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-public-kafun-bokumetsu")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 4614)
+    (:md/sha256 "8c42fc08b4e5b970dfb588dad771ef5ebff1929cdc6458a49ce5f169e17a3465"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 7149)
+    (:md/sha256 "a2be2ba10faa65b8f0fed11ef913f8127b44ef6f535129d4ee11ce4ac5cef65a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 6248)
+    (:md/sha256 "f710b1ab506bcaf770d6719eec67d6c58fadc9ffd0b927aebef3b14a29818f9a"))
+
+)

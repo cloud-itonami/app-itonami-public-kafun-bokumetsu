@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { KafunResearchRecord } from './KafunResearchRecord.js';
-import type { KafunAction } from './KafunAction.js';
+import type { KafunCapability } from './KafunCapability.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,20 +20,22 @@ export namespace KafunActorDeclaration {
   export type PropertyKeys =
     | 'actorName'
     | 'actorRole'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'declarationDate'
-    | 'didIdentifier'
+    | 'declarationUri'
+    | 'declaredAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isVerified'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly declaredResearchRecords: KafunResearchRecord.ObjectSet;
-    readonly overseenActions: KafunAction.ObjectSet;
+    readonly declaredResearch: KafunResearchRecord.ObjectSet;
+    readonly overseenCapabilities: KafunCapability.ObjectSet;
   }
 
   export interface Props {
@@ -52,21 +54,27 @@ export namespace KafunActorDeclaration {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DeclarationDate'
+     *   display name: 'DeclarationUri'
      */
-    readonly declarationDate: $PropType['timestamp'] | undefined;
+    readonly declarationUri: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DidIdentifier'
+     *   display name: 'DeclaredAt'
      */
-    readonly didIdentifier: $PropType['string'] | undefined;
+    readonly declaredAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -94,9 +102,15 @@ export namespace KafunActorDeclaration {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +153,7 @@ export interface KafunActorDeclaration extends $ObjectTypeDefinition {
     strictProps: KafunActorDeclaration.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KafunActorDeclaration';
-    description: 'An actor declaration (kotodama.jsonld) identifying a participant in the pollen eradication fund.';
+    description: 'An actor declaration artifact (kotodama.jsonld) identifying the responsible party for a set of pollen eradication operations.';
     displayName: 'Kafun Actor Declaration';
     icon: {
       type: 'blueprint';
@@ -148,14 +162,14 @@ export interface KafunActorDeclaration extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      declaredResearchRecords: $ObjectMetadata.Link<KafunResearchRecord, true>;
-      overseenActions: $ObjectMetadata.Link<KafunAction, true>;
+      declaredResearch: $ObjectMetadata.Link<KafunResearchRecord, true>;
+      overseenCapabilities: $ObjectMetadata.Link<KafunCapability, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -176,21 +190,27 @@ export interface KafunActorDeclaration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DeclarationDate'
+       *   display name: 'DeclarationUri'
        */
-      declarationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      declarationUri: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DidIdentifier'
+       *   display name: 'DeclaredAt'
        */
-      didIdentifier: $PropertyDef<'string', 'nullable', 'single'>;
+      declaredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,9 +238,15 @@ export interface KafunActorDeclaration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

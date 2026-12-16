@@ -1,6 +1,6 @@
 export {
-  authorizeKafunAction,
   declareKafunActor,
+  deployKafunFieldAction,
   generateKafunCoverage,
   promoteKafunCapability,
   registerKafunResearch,
@@ -11,11 +11,13 @@ export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  KafunAction,
+  RepositoryAnchor,
   KafunActorDeclaration,
   KafunCapability,
   KafunCoverageReport,
+  KafunFieldAction,
   KafunResearchRecord,
+  SekaiShushuDomain,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
