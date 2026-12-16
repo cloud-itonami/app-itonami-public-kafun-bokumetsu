@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { KafunAction } from './KafunAction.js';
+import type { KafunFieldAction } from './KafunFieldAction.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +17,40 @@ import type {
 
 export namespace KafunCoverageReport {
   export type PropertyKeys =
-    | 'coveragePercent'
+    | 'canonicalTargetId'
+    | 'coverageRatio'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'generatedAt'
     | 'governanceStatus'
-    | 'isVerified'
-    | 'regionsCovered'
-    | 'regionsTotal'
-    | 'reportDate'
+    | 'ontologyVerificationState'
+    | 'reportPeriod'
+    | 'repositoryAnchorId'
+    | 'totalActionCount'
+    | 'totalCapabilityCount'
+    | 'totalResearchCount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly coverageReport: $SingleLinkAccessor<KafunAction>;
+    readonly coveredActions: $SingleLinkAccessor<KafunFieldAction>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CoveragePercent'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly coveragePercent: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CoverageRatio'
+     */
+    readonly coverageRatio: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +78,51 @@ export namespace KafunCoverageReport {
     /**
      *   property status: active
      *
+     *   display name: 'GeneratedAt'
+     */
+    readonly generatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegionsCovered'
+     *   display name: 'ReportPeriod'
      */
-    readonly regionsCovered: $PropType['integer'] | undefined;
+    readonly reportPeriod: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegionsTotal'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly regionsTotal: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReportDate'
+     *   display name: 'TotalActionCount'
      */
-    readonly reportDate: $PropType['timestamp'] | undefined;
+    readonly totalActionCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TotalCapabilityCount'
+     */
+    readonly totalCapabilityCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TotalResearchCount'
+     */
+    readonly totalResearchCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -137,8 +165,8 @@ export interface KafunCoverageReport extends $ObjectTypeDefinition {
     strictProps: KafunCoverageReport.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KafunCoverageReport';
-    description: 'A coverage report measuring the extent of pollen eradication across regions.';
-    displayName: 'Kafun Coverage Report';
+    description: 'A coverage report aggregating research, capability, and action records to assess fund-level eradication progress.';
+    displayName: 'Pollen Eradication Coverage Report';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,13 +174,13 @@ export interface KafunCoverageReport extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coverageReport: $ObjectMetadata.Link<KafunAction, false>;
+      coveredActions: $ObjectMetadata.Link<KafunFieldAction, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +189,15 @@ export interface KafunCoverageReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CoveragePercent'
+       *   display name: 'CanonicalTargetId'
        */
-      coveragePercent: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CoverageRatio'
+       */
+      coverageRatio: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +225,51 @@ export interface KafunCoverageReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'GeneratedAt'
+       */
+      generatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegionsCovered'
+       *   display name: 'ReportPeriod'
        */
-      regionsCovered: $PropertyDef<'integer', 'nullable', 'single'>;
+      reportPeriod: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegionsTotal'
+       *   display name: 'RepositoryAnchorId'
        */
-      regionsTotal: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReportDate'
+       *   display name: 'TotalActionCount'
        */
-      reportDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      totalActionCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TotalCapabilityCount'
+       */
+      totalCapabilityCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TotalResearchCount'
+       */
+      totalResearchCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

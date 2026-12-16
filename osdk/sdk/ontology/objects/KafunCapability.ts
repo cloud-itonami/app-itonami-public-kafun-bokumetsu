@@ -2,7 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { KafunResearchRecord } from './KafunResearchRecord.js';
-import type { KafunAction } from './KafunAction.js';
+import type { KafunFieldAction } from './KafunFieldAction.js';
+import type { KafunActorDeclaration } from './KafunActorDeclaration.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +19,34 @@ import type {
 
 export namespace KafunCapability {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'capabilityName'
+    | 'capabilityTier'
     | 'createdAt'
-    | 'deploymentStatus'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastVerified'
-    | 'maturityLevel'
-    | 'sourceResearchId'
+    | 'lastAssessedAt'
+    | 'maturityScore'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly enabledActions: KafunAction.ObjectSet;
+    readonly enabledActions: KafunFieldAction.ObjectSet;
+    readonly overseeingActor: $SingleLinkAccessor<KafunActorDeclaration>;
     readonly sourceResearch: $SingleLinkAccessor<KafunResearchRecord>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,15 +56,15 @@ export namespace KafunCapability {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CapabilityTier'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly capabilityTier: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DeploymentStatus'
+     *   display name: 'CreatedAt'
      */
-    readonly deploymentStatus: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +92,27 @@ export namespace KafunCapability {
     /**
      *   property status: active
      *
-     *   display name: 'LastVerified'
+     *   display name: 'LastAssessedAt'
      */
-    readonly lastVerified: $PropType['timestamp'] | undefined;
+    readonly lastAssessedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaturityLevel'
+     *   display name: 'MaturityScore'
      */
-    readonly maturityLevel: $PropType['integer'] | undefined;
+    readonly maturityScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceResearchId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sourceResearchId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,8 +155,8 @@ export interface KafunCapability extends $ObjectTypeDefinition {
     strictProps: KafunCapability.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KafunCapability';
-    description: 'A capability derived from research that enables pollen eradication actions.';
-    displayName: 'Kafun Capability';
+    description: 'A capability artifact derived from research, representing a reusable operational ability for pollen eradication.';
+    displayName: 'Pollen Eradication Capability';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,13 +164,14 @@ export interface KafunCapability extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      enabledActions: $ObjectMetadata.Link<KafunAction, true>;
+      enabledActions: $ObjectMetadata.Link<KafunFieldAction, true>;
+      overseeingActor: $ObjectMetadata.Link<KafunActorDeclaration, false>;
       sourceResearch: $ObjectMetadata.Link<KafunResearchRecord, false>;
     };
     pluralDisplayName: '';
@@ -164,21 +181,27 @@ export interface KafunCapability extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CapabilityName'
        */
       capabilityName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CapabilityTier'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      capabilityTier: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DeploymentStatus'
+       *   display name: 'CreatedAt'
        */
-      deploymentStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +229,27 @@ export interface KafunCapability extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastVerified'
+       *   display name: 'LastAssessedAt'
        */
-      lastVerified: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastAssessedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaturityLevel'
+       *   display name: 'MaturityScore'
        */
-      maturityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      maturityScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceResearchId'
+       *   display name: 'OntologyVerificationState'
        */
-      sourceResearchId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -3,7 +3,6 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { KafunCapability } from './KafunCapability.js';
 import type { KafunCoverageReport } from './KafunCoverageReport.js';
-import type { KafunActorDeclaration } from './KafunActorDeclaration.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,53 +16,66 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace KafunAction {
+export namespace KafunFieldAction {
   export type PropertyKeys =
-    | 'actionName'
-    | 'actionType'
-    | 'costEstimate'
+    | 'actionDescription'
+    | 'actionStatus'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'deployedAt'
+    | 'deploymentRegion'
     | 'egressPermitted'
     | 'entityId'
-    | 'executionDate'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCompleted'
-    | 'regionCode'
+    | 'ontologyVerificationState'
+    | 'outcomeScore'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly contributingActions: KafunCoverageReport.ObjectSet;
-    readonly overseeingActor: $SingleLinkAccessor<KafunActorDeclaration>;
-    readonly supportingCapability: $SingleLinkAccessor<KafunCapability>;
+    readonly coveringReports: KafunCoverageReport.ObjectSet;
+    readonly enablingCapability: $SingleLinkAccessor<KafunCapability>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActionName'
+     *   display name: 'ActionDescription'
      */
-    readonly actionName: $PropType['string'] | undefined;
+    readonly actionDescription: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ActionType'
+     *   display name: 'ActionStatus'
      */
-    readonly actionType: $PropType['string'] | undefined;
+    readonly actionStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CostEstimate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly costEstimate: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DeployedAt'
+     */
+    readonly deployedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DeploymentRegion'
+     */
+    readonly deploymentRegion: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,12 +91,6 @@ export namespace KafunAction {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionDate'
-     */
-    readonly executionDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -97,15 +103,21 @@ export namespace KafunAction {
     /**
      *   property status: active
      *
-     *   display name: 'IsCompleted'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isCompleted: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegionCode'
+     *   display name: 'OutcomeScore'
      */
-    readonly regionCode: $PropType['string'] | undefined;
+    readonly outcomeScore: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,35 +133,35 @@ export namespace KafunAction {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<KafunAction, KafunAction.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<KafunFieldAction, KafunFieldAction.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof KafunAction.Props = keyof KafunAction.Props,
-  > = $Osdk.Instance<KafunAction, OPTIONS, K>;
+    K extends keyof KafunFieldAction.Props = keyof KafunFieldAction.Props,
+  > = $Osdk.Instance<KafunFieldAction, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof KafunAction.Props = keyof KafunAction.Props,
+    K extends keyof KafunFieldAction.Props = keyof KafunFieldAction.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface KafunAction extends $ObjectTypeDefinition {
+export interface KafunFieldAction extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'KafunAction';
+  apiName: 'KafunFieldAction';
   primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: KafunAction.ObjectSet;
-    props: KafunAction.Props;
-    linksType: KafunAction.Links;
-    strictProps: KafunAction.StrictProps;
+    objectSet: KafunFieldAction.ObjectSet;
+    props: KafunFieldAction.Props;
+    linksType: KafunFieldAction.Links;
+    strictProps: KafunFieldAction.StrictProps;
     requiredProps: 'entityId';
-    apiName: 'KafunAction';
-    description: 'An operational action taken to eradicate pollen based on derived capabilities.';
-    displayName: 'Kafun Action';
+    apiName: 'KafunFieldAction';
+    description: 'An actionable record representing a deployed field intervention for pollen eradication, linked to capabilities and research.';
+    displayName: 'Pollen Eradication Field Action';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,15 +169,14 @@ export interface KafunAction extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      contributingActions: $ObjectMetadata.Link<KafunCoverageReport, true>;
-      overseeingActor: $ObjectMetadata.Link<KafunActorDeclaration, false>;
-      supportingCapability: $ObjectMetadata.Link<KafunCapability, false>;
+      coveringReports: $ObjectMetadata.Link<KafunCoverageReport, true>;
+      enablingCapability: $ObjectMetadata.Link<KafunCapability, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -174,27 +185,39 @@ export interface KafunAction extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActionName'
+       *   display name: 'ActionDescription'
        */
-      actionName: $PropertyDef<'string', 'nullable', 'single'>;
+      actionDescription: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ActionType'
+       *   display name: 'ActionStatus'
        */
-      actionType: $PropertyDef<'string', 'nullable', 'single'>;
+      actionStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CostEstimate'
+       *   display name: 'CanonicalTargetId'
        */
-      costEstimate: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DeployedAt'
+       */
+      deployedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DeploymentRegion'
+       */
+      deploymentRegion: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,12 +233,6 @@ export interface KafunAction extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionDate'
-       */
-      executionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -228,15 +245,21 @@ export interface KafunAction extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCompleted'
+       *   display name: 'OntologyVerificationState'
        */
-      isCompleted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegionCode'
+       *   display name: 'OutcomeScore'
        */
-      regionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      outcomeScore: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -250,7 +273,7 @@ export interface KafunAction extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.KafunAction';
+    rid: 'ri.KafunFieldAction';
     status: 'ACTIVE';
     titleProperty: 'entityId';
     type: 'object';
@@ -258,13 +281,13 @@ export interface KafunAction extends $ObjectTypeDefinition {
   };
 }
 
-export const KafunAction = {
+export const KafunFieldAction = {
   type: 'object',
-  apiName: 'KafunAction',
+  apiName: 'KafunFieldAction',
   osdkMetadata: $osdkMetadata,
   primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.KafunAction',
+    rid: 'ri.KafunFieldAction',
   },
-} satisfies KafunAction & { internalDoNotUseMetadata: { rid: string } } as KafunAction;
+} satisfies KafunFieldAction & { internalDoNotUseMetadata: { rid: string } } as KafunFieldAction;

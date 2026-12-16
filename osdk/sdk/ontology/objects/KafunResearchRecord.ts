@@ -3,6 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { KafunCapability } from './KafunCapability.js';
 import type { KafunActorDeclaration } from './KafunActorDeclaration.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,26 +20,35 @@ import type {
 
 export namespace KafunResearchRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'fundingAmount'
     | 'governanceStatus'
-    | 'isActive'
-    | 'researchPhase'
-    | 'startDate'
-    | 'targetPollenType'
-    | 'title'
+    | 'methodology'
+    | 'ontologyVerificationState'
+    | 'pollenSpecies'
+    | 'repositoryAnchorId'
+    | 'researchTitle'
+    | 'reviewStatus'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly declaringActor: $SingleLinkAccessor<KafunActorDeclaration>;
     readonly derivedCapabilities: KafunCapability.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,45 +76,45 @@ export namespace KafunResearchRecord {
     /**
      *   property status: active
      *
-     *   display name: 'FundingAmount'
-     */
-    readonly fundingAmount: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'Methodology'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly methodology: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResearchPhase'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly researchPhase: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartDate'
+     *   display name: 'PollenSpecies'
      */
-    readonly startDate: $PropType['timestamp'] | undefined;
+    readonly pollenSpecies: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetPollenType'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly targetPollenType: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Title'
+     *   display name: 'ResearchTitle'
      */
-    readonly title: $PropType['string'] | undefined;
+    readonly researchTitle: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewStatus'
+     */
+    readonly reviewStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,8 +157,8 @@ export interface KafunResearchRecord extends $ObjectTypeDefinition {
     strictProps: KafunResearchRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KafunResearchRecord';
-    description: 'A research entry documenting pollen eradication study or experiment within the fund.';
-    displayName: 'Kafun Research Record';
+    description: 'A research artifact documenting experimental or observational work on sugi/hinoki pollen eradication methods, including DID-derived provenance.';
+    displayName: 'Pollen Eradication Research Record';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,19 +166,27 @@ export interface KafunResearchRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       declaringActor: $ObjectMetadata.Link<KafunActorDeclaration, false>;
       derivedCapabilities: $ObjectMetadata.Link<KafunCapability, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,45 +214,45 @@ export interface KafunResearchRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FundingAmount'
-       */
-      fundingAmount: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'Methodology'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      methodology: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResearchPhase'
+       *   display name: 'OntologyVerificationState'
        */
-      researchPhase: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartDate'
+       *   display name: 'PollenSpecies'
        */
-      startDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      pollenSpecies: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetPollenType'
+       *   display name: 'RepositoryAnchorId'
        */
-      targetPollenType: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Title'
+       *   display name: 'ResearchTitle'
        */
-      title: $PropertyDef<'string', 'nullable', 'single'>;
+      researchTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewStatus'
+       */
+      reviewStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

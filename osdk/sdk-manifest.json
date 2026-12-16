@@ -1,10 +1,10 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-public-kafun-bokumetsu-v1",
   "ontologyApiName": "cloudItonamiAppItonamiPublicKafunBokumetsu",
-  "ontologySha256": "deee52770314ff4ac821360722aac83c1d858a89d9801d534bef55fd1db6f8a2",
-  "ontologyMetadataSha256": "b0b4ed9f094a1d06b9c8adec5774f31be29ae9713e83c02bb35f0a6e2332a768",
-  "sdkTreeSha256": "47e6893a1409041f2d980fbb8926c98b9ed1b99e7ab8234c508fa53a9dafdd78",
-  "fileCount": 18,
+  "ontologySha256": "7d7c8c46999276a05ce58c6d23fabef8211f5a7aa7530862c9fd75033b9afffd",
+  "ontologyMetadataSha256": "1c0aa7e7b65b7124abc58aa177ae12bcb08976718148369279511a159e506c4c",
+  "sdkTreeSha256": "2c64df14dcfccbb61a3538389cebb151c7c36d010a17d28933e64b166e2f8a05",
+  "fileCount": 20,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
@@ -12,31 +12,31 @@
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "3ed4303d7c1c4f4cd2e1e76ef4fb9e8f61ead9c045bf8ea130810e63390bd53b"
+      "sha256": "9446f646085def5f3844b70938195738bf962c435f5eaa8627acfb78ef19d829"
     },
     {
       "path": "sdk/ontology/actions.ts",
-      "sha256": "5c3f8a6580ea2c2ab0919e1e4b5d8c13d1964f5ba63e90651df9fdf5297116d7"
-    },
-    {
-      "path": "sdk/ontology/actions/authorizeKafunAction.ts",
-      "sha256": "ac00839b87c187ca9130736990387676795f01c3efab5b38a08a602b611a7d23"
+      "sha256": "ce54afbac696e62557e1d84dfc3988156c582f7183e1070b2eec7b323a9b9f14"
     },
     {
       "path": "sdk/ontology/actions/declareKafunActor.ts",
-      "sha256": "7bc64751ef58d64206f1b458d5d4a1c3ab1444870935174a267d82d1a97c9b90"
+      "sha256": "1019dfc94f792db2d4ea4cec8ec8545bb928c998f9f1a7e9bd8f752c99d7c939"
+    },
+    {
+      "path": "sdk/ontology/actions/deployKafunFieldAction.ts",
+      "sha256": "3464e9850b0ee8f5f02842e49b7613ae267ad87fa7d4051773d9d1460ddfbfca"
     },
     {
       "path": "sdk/ontology/actions/generateKafunCoverage.ts",
-      "sha256": "d07d94c817b74391be3f4c6cb0bba758775a303262e9c9c3a696af89bf3047a2"
+      "sha256": "06f739d4d7414ede66c764f4e1d4c34b61afa4f041108f8461d8c5dfe28c86fd"
     },
     {
       "path": "sdk/ontology/actions/promoteKafunCapability.ts",
-      "sha256": "ae788d3fa70aae54707c875fdd93d9542190cf9c46643978efc27767cd95fc5f"
+      "sha256": "490ef109a8530fa49229ea9dec4fd9dd346d7d0831659024f0fa43d18703c510"
     },
     {
       "path": "sdk/ontology/actions/registerKafunResearch.ts",
-      "sha256": "955acffc4b3de06ab1cccbbf7852ea656276c050e1816b636a852bd0c54a9b8a"
+      "sha256": "6082c5a39fe6f721fef4ac099b055fdb08c7dd249124fecb3b6dca7ba3eec7b9"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -48,31 +48,39 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "f48cb69a0f34cea6cf0aad1e03d78886e132b7a73e4602eb523eb4ec3342c36b"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "d5e83517899ed192a41e57a1cf0a911c9ad5be2cd7fbf659a17b913ba949da30"
-    },
-    {
-      "path": "sdk/ontology/objects/KafunAction.ts",
-      "sha256": "d7c46acdb55c51ae0193961bbc9846ff603e16991d3f4df907d7b0173885fe86"
+      "sha256": "2bdf39989387d19b9e093dffad0d2e031c83d2f77b401466c506e16d0660a410"
     },
     {
       "path": "sdk/ontology/objects/KafunActorDeclaration.ts",
-      "sha256": "480d9088ae1c7e1b7cf2115fc15edca4ff721c49e3be06c4be3c083db1329c2e"
+      "sha256": "88c999b59d2a328466f5d46df0b9ab5100a47176e6bfa759c4c43ae639cf7eb3"
     },
     {
       "path": "sdk/ontology/objects/KafunCapability.ts",
-      "sha256": "7718f8d41019332de8b543257d4b8a3d444981e322a5ec69d8a37b26be21f3b7"
+      "sha256": "dc88329a99bd5dc7b1560d675858d86f8cbf4f435fb26a3b3e186d61a5b05372"
     },
     {
       "path": "sdk/ontology/objects/KafunCoverageReport.ts",
-      "sha256": "04d3558c0029409b12689824149e0a749ab9412cfd15bdd7e34c861c1321360c"
+      "sha256": "bffc09ce50552d678ee0096749d17e922d3c76252296cdc8b94f5f7e5e68cf2d"
+    },
+    {
+      "path": "sdk/ontology/objects/KafunFieldAction.ts",
+      "sha256": "da0d6e310c6c9a6d1f5b170dcb8bfbe2de194461824a2916ff6d2121b5a011db"
     },
     {
       "path": "sdk/ontology/objects/KafunResearchRecord.ts",
-      "sha256": "5f6fe998e650291121b59a025660575ab850ef288498acd7c8466bd79c2bab4a"
+      "sha256": "45770843bb3723d4ddad32f5fd00b02dd051c22876833926938bb3f5c480308e"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "235a27e3c1076435ebb11447ecdf4f061c2180dfa3d7ef82ec2b68670d2fcdfd"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "07e9e104aa422ff5ec4297fdce53a56a72d1083809a3befd4bad1caa0a903672"
     },
     {
       "path": "sdk/ontology/queries.ts",

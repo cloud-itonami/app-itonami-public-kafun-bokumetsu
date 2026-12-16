@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,75 +34,117 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-public-kafun-bokumetsu under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
 export const objKafunResearchRecord = defineObject({
   apiName: "KafunResearchRecord",
-  displayName: "Kafun Research Record",
-  pluralDisplayName: "Kafun Research Records",
-  description: "A research entry documenting pollen eradication study or experiment within the fund.",
+  displayName: "Pollen Eradication Research Record",
+  pluralDisplayName: "Pollen Eradication Research Records",
+  description: "A research artifact documenting experimental or observational work on sugi/hinoki pollen eradication methods, including DID-derived provenance.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    title: str(),
-    targetPollenType: str(),
-    researchPhase: str(),
-    fundingAmount: dbl(),
-    startDate: ts(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    researchTitle: str(),
+    pollenSpecies: str(),
+    methodology: str(),
+    reviewStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -107,48 +152,52 @@ export const objKafunResearchRecord = defineObject({
 
 export const objKafunCapability = defineObject({
   apiName: "KafunCapability",
-  displayName: "Kafun Capability",
-  pluralDisplayName: "Kafun Capabilitys",
-  description: "A capability derived from research that enables pollen eradication actions.",
+  displayName: "Pollen Eradication Capability",
+  pluralDisplayName: "Pollen Eradication Capabilitys",
+  description: "A capability artifact derived from research, representing a reusable operational ability for pollen eradication.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     capabilityName: str(),
-    maturityLevel: int(),
-    sourceResearchId: str(),
-    deploymentStatus: str(),
-    lastVerified: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    capabilityTier: str(),
+    maturityScore: dbl(),
+    lastAssessedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objKafunAction = defineObject({
-  apiName: "KafunAction",
-  displayName: "Kafun Action",
-  pluralDisplayName: "Kafun Actions",
-  description: "An operational action taken to eradicate pollen based on derived capabilities.",
+export const objKafunFieldAction = defineObject({
+  apiName: "KafunFieldAction",
+  displayName: "Pollen Eradication Field Action",
+  pluralDisplayName: "Pollen Eradication Field Actions",
+  description: "An actionable record representing a deployed field intervention for pollen eradication, linked to capabilities and research.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    actionName: str(),
-    actionType: str(),
-    regionCode: str(),
-    costEstimate: dbl(),
-    executionDate: ts(),
-    isCompleted: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    actionDescription: str(),
+    deploymentRegion: str(),
+    actionStatus: str(),
+    deployedAt: ts(),
+    outcomeScore: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -156,23 +205,27 @@ export const objKafunAction = defineObject({
 
 export const objKafunCoverageReport = defineObject({
   apiName: "KafunCoverageReport",
-  displayName: "Kafun Coverage Report",
-  pluralDisplayName: "Kafun Coverage Reports",
-  description: "A coverage report measuring the extent of pollen eradication across regions.",
+  displayName: "Pollen Eradication Coverage Report",
+  pluralDisplayName: "Pollen Eradication Coverage Reports",
+  description: "A coverage report aggregating research, capability, and action records to assess fund-level eradication progress.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    reportDate: ts(),
-    coveragePercent: dbl(),
-    regionsCovered: int(),
-    regionsTotal: int(),
-    isVerified: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    reportPeriod: str(),
+    totalResearchCount: int(),
+    totalCapabilityCount: int(),
+    totalActionCount: int(),
+    coverageRatio: dbl(),
+    generatedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -182,7 +235,7 @@ export const objKafunActorDeclaration = defineObject({
   apiName: "KafunActorDeclaration",
   displayName: "Kafun Actor Declaration",
   pluralDisplayName: "Kafun Actor Declarations",
-  description: "An actor declaration (kotodama.jsonld) identifying a participant in the pollen eradication fund.",
+  description: "An actor declaration artifact (kotodama.jsonld) identifying the responsible party for a set of pollen eradication operations.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -190,13 +243,15 @@ export const objKafunActorDeclaration = defineObject({
     entityId: str(),
     actorName: str(),
     actorRole: str(),
-    declarationDate: ts(),
-    didIdentifier: str(),
-    isVerified: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    declarationUri: str(),
+    declaredAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -237,48 +292,48 @@ export const linkCapabilityEnablesAction = defineLink({
     },
   },
   toMany: {
-    object: objKafunAction,
+    object: objKafunFieldAction,
     metadata: {
-      apiName: "supportingCapability",
-      displayName: "supportingCapability",
-      pluralDisplayName: "supportingCapability",
+      apiName: "enablingCapability",
+      displayName: "enablingCapability",
+      pluralDisplayName: "enablingCapability",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkActionContributesToCoverage = defineLink({
-  apiName: "actionContributesToCoverage",
+export const linkActionCoveredByReport = defineLink({
+  apiName: "actionCoveredByReport",
   one: {
-    object: objKafunAction,
+    object: objKafunFieldAction,
     metadata: {
-      apiName: "contributingActions",
-      displayName: "contributingActions",
-      pluralDisplayName: "contributingActions",
+      apiName: "coveringReports",
+      displayName: "coveringReports",
+      pluralDisplayName: "coveringReports",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objKafunCoverageReport,
     metadata: {
-      apiName: "coverageReport",
-      displayName: "coverageReport",
-      pluralDisplayName: "coverageReport",
+      apiName: "coveredActions",
+      displayName: "coveredActions",
+      pluralDisplayName: "coveredActions",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkActorDeclaredForResearch = defineLink({
-  apiName: "actorDeclaredForResearch",
+export const linkActorDeclaresResearch = defineLink({
+  apiName: "actorDeclaresResearch",
   one: {
     object: objKafunActorDeclaration,
     metadata: {
-      apiName: "declaredResearchRecords",
-      displayName: "declaredResearchRecords",
-      pluralDisplayName: "declaredResearchRecords",
+      apiName: "declaredResearch",
+      displayName: "declaredResearch",
+      pluralDisplayName: "declaredResearch",
       visibility: "NORMAL",
     },
   },
@@ -294,19 +349,19 @@ export const linkActorDeclaredForResearch = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkActorOverseesAction = defineLink({
-  apiName: "actorOverseesAction",
+export const linkActorOverseesCapability = defineLink({
+  apiName: "actorOverseesCapability",
   one: {
     object: objKafunActorDeclaration,
     metadata: {
-      apiName: "overseenActions",
-      displayName: "overseenActions",
-      pluralDisplayName: "overseenActions",
+      apiName: "overseenCapabilities",
+      displayName: "overseenCapabilities",
+      pluralDisplayName: "overseenCapabilities",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objKafunAction,
+    object: objKafunCapability,
     metadata: {
       apiName: "overseeingActor",
       displayName: "overseeingActor",
@@ -317,17 +372,63 @@ export const linkActorOverseesAction = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "kafunBokumetsuPollenEradicationToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "kafunBokumetsuPollenEradicationGovernedRecords",
+      displayName: "kafunBokumetsuPollenEradicationGovernedRecords",
+      pluralDisplayName: "kafunBokumetsuPollenEradicationGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objKafunResearchRecord,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "kafunBokumetsuPollenEradicationToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "kafunBokumetsuPollenEradicationDomainItems",
+      displayName: "kafunBokumetsuPollenEradicationDomainItems",
+      pluralDisplayName: "kafunBokumetsuPollenEradicationDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objKafunResearchRecord,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionRegisterKafunResearch = defineCreateObjectAction({
   objectType: objKafunResearchRecord,
   apiName: "register-kafun-research",
-  displayName: "Register Kafun Research",
-  description: "Register a new pollen eradication research record into the fund.",
+  displayName: "Register Pollen Eradication Research",
+  description: "Creates a new pollen eradication research record with DID-derived provenance and validation digest.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    title: reqStr(),
-    targetPollenType: reqStr(),
-    researchPhase: reqStr(),
+    researchTitle: reqStr(),
+    pollenSpecies: reqStr(),
+    methodology: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -339,14 +440,14 @@ export const actionRegisterKafunResearch = defineCreateObjectAction({
 export const actionPromoteKafunCapability = defineCreateObjectAction({
   objectType: objKafunCapability,
   apiName: "promote-kafun-capability",
-  displayName: "Promote Kafun Capability",
-  description: "Promote a capability to a higher maturity level based on research outcomes.",
+  displayName: "Promote Research to Capability",
+  description: "Promotes a validated research record into a reusable operational capability artifact.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     capabilityName: reqStr(),
-    maturityLevel: reqInt(),
-    sourceResearchId: reqStr(),
+    capabilityTier: reqStr(),
+    maturityScore: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -355,17 +456,17 @@ export const actionPromoteKafunCapability = defineCreateObjectAction({
   },
 });
 
-export const actionAuthorizeKafunAction = defineCreateObjectAction({
-  objectType: objKafunAction,
-  apiName: "authorize-kafun-action",
-  displayName: "Authorize Kafun Action",
-  description: "Authorize and schedule a pollen eradication action based on verified capabilities.",
+export const actionDeployKafunFieldAction = defineCreateObjectAction({
+  objectType: objKafunFieldAction,
+  apiName: "deploy-kafun-field-action",
+  displayName: "Deploy Field Action",
+  description: "Deploys a new field action linked to an available capability for pollen eradication.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    actionName: reqStr(),
-    actionType: reqStr(),
-    regionCode: reqStr(),
+    actionDescription: reqStr(),
+    deploymentRegion: reqStr(),
+    actionStatus: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -377,14 +478,14 @@ export const actionAuthorizeKafunAction = defineCreateObjectAction({
 export const actionGenerateKafunCoverage = defineCreateObjectAction({
   objectType: objKafunCoverageReport,
   apiName: "generate-kafun-coverage",
-  displayName: "Generate Kafun Coverage Report",
-  description: "Generate a new coverage report aggregating completed eradication actions.",
+  displayName: "Generate Coverage Report",
+  description: "Generates a coverage report aggregating research, capability, and action records for the current period.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    reportDate: reqTs(),
-    coveragePercent: reqDbl(),
-    regionsCovered: reqInt(),
+    reportPeriod: reqStr(),
+    totalResearchCount: reqInt(),
+    totalCapabilityCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -397,13 +498,13 @@ export const actionDeclareKafunActor = defineCreateObjectAction({
   objectType: objKafunActorDeclaration,
   apiName: "declare-kafun-actor",
   displayName: "Declare Kafun Actor",
-  description: "Create a new actor declaration for participation in the pollen eradication fund.",
+  description: "Registers a new actor declaration with kotodama.jsonld provenance for fund operations.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     actorName: reqStr(),
     actorRole: reqStr(),
-    declarationDate: reqTs(),
+    declarationUri: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
